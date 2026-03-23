@@ -1,0 +1,301 @@
+:root {
+    --blue-vibrant: #00d4ff;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.text-blue { color: var(--blue-vibrant); }
+
+/* --- TÍTULOS Y DESCRIPCIÓN (Estilo Inicio) --- */
+.titulo-galeria {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.desc-evento {
+    max-width: 500px;
+    color: #888;
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-top: 5px;
+}
+
+.line-accent-small {
+    width: 30px;
+    height: 3px;
+    background-color: var(--blue-vibrant);
+    margin-top: 15px;
+}
+
+/* --- GRID DE FOTOS COMPACTA Y ESTÉTICA --- */
+.urban-grid-mini {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); /* Reducido de 220px a 160px */
+    grid-auto-rows: 160px; /* Altura de fila reducida */
+    gap: 12px;
+    grid-auto-flow: dense;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.grid-item {
+    background: #080808;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.03); /* Borde casi invisible */
+}
+
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%);
+    transition: 0.5s ease-out;
+}
+
+.grid-item:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.06);
+}
+
+/* Modificadores de tamaño para dinamismo (como en inicio) */
+.grid-item.wide { grid-column: span 2; }
+.grid-item.tall { grid-row: span 2; }
+
+/* Navbar y Botón */
+.brand-villans { font-family: 'Syncopate', sans-serif; font-weight: 700; color: white !important; font-size: 1.2rem; }
+.btn-street-sm { color: #fff; text-decoration: none; font-weight: bold; border: 1px solid rgba(255,255,255,0.2); padding: 5px 15px; font-size: 0.75rem; border-radius: 50px; }
+.btn-street-sm:hover { background: var(--blue-vibrant); color: black; }
+
+/* Mobile */
+@media (max-width: 768px) {
+    .urban-grid-mini {
+        grid-template-columns: 1fr 1fr 1fr; /* 3 fotos por fila en celular */
+        grid-auto-rows: 110px;
+        gap: 8px;
+    }
+    .grid-item.wide, .grid-item.tall { grid-column: span 1; grid-row: span 1; }
+    .titulo-galeria { font-size: 1.4rem; }
+}
+/* --- ESTILO INTRODUCCIÓN --- */
+.intro-galeria {
+    padding: 40px 0;
+    animation: fadeInDown 1s ease;
+}
+
+.titulo-intro {
+    font-family: 'Syncopate', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.texto-principal {
+    font-size: 1.1rem;
+    color: #ccc;
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.texto-principal strong {
+    color: #fff;
+    font-weight: 700;
+}
+
+.divider-glow {
+    width: 80px;
+    height: 2px;
+    background: var(--blue-vibrant);
+    margin: 30px auto;
+    box-shadow: 0 0 10px var(--blue-vibrant);
+}
+
+/* Animación de entrada */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* --- COMPRIMIR ESPACIOS --- */
+
+.intro-galeria {
+    padding-top: 20px;    /* Reducido de 40px */
+    padding-bottom: 10px; /* Reducido para acercar al divider */
+}
+
+.titulo-intro {
+    font-size: 2rem;      /* Un poco más chico para que no ocupe tanto alto */
+    margin-bottom: 10px;  /* Pegamos el título al texto */
+}
+
+.divider-glow {
+    width: 60px;
+    height: 2px;
+    background: var(--blue-vibrant);
+    margin: 20px auto;    /* Reducido de 30px */
+    box-shadow: 0 0 8px var(--blue-vibrant);
+}
+
+.evento-section {
+    margin-top: 0;        /* Eliminamos margen superior */
+    padding-top: 10px;    /* Espacio mínimo */
+}
+
+.titulo-galeria {
+    margin-bottom: 15px;  /* Pegamos el título de la plaza a su grilla */
+}
+
+.urban-grid-mini {
+    margin-top: 10px;     /* Reducido de 20px */
+}
+
+/* Ajuste extra para el contenedor principal */
+main.container {
+    padding-top: 0 !important;
+}
+:root {
+    --blue-vibrant: #00d4ff;
+    --dark-bg: #050505;
+}
+
+/* --- BOTÓN URBANO "VOLVER" (NUEVO) --- */
+.btn-urban-back {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; /* Extra bold para fuerza */
+    font-size: 0.75rem; /* Pequeño pero potente */
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    position: relative;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borde base sutil */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    cursor: pointer;
+}
+
+/* El efecto neón desfasado (sombra azul) */
+.btn-urban-back::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--blue-vibrant); /* Borde azul neón */
+    z-index: -1;
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse (Hover) */
+.btn-urban-back:hover {
+    color: black;
+    background-color: white; /* Cambia a fondo blanco */
+    border-color: white;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5); /* Resplandor blanco */
+}
+
+/* Al hover, el borde azul neón se alinea y brilla */
+.btn-urban-back:hover::before {
+    top: 0;
+    left: 0;
+    box-shadow: 0 0 10px var(--blue-vibrant), 0 0 20px var(--blue-vibrant);
+}
+
+/* Al hacer click (Active) */
+.btn-urban-back:active {
+    transform: scale(0.96); /* Se "presiona" levemente */
+}
+/* --- FOOTER COMPACTO --- */
+.footer-street-mini {
+    background-color: #000;
+    padding: 25px 0; /* Mucho más angosto */
+    border-top: 1px solid rgba(0, 212, 255, 0.2); /* Línea azul sutil */
+    position: relative;
+    z-index: 10;
+}
+
+.footer-logo-sm {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 1.1rem; /* Más chico */
+    font-weight: 700;
+    margin-bottom: 0;
+    letter-spacing: -0.5px;
+}
+
+.contact-mini {
+    margin-bottom: 2px;
+}
+
+.footer-link-sm {
+    color: var(--blue-vibrant);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.footer-link-sm:hover {
+    color: white;
+}
+
+.divider {
+    color: #333;
+    margin: 0 8px;
+}
+
+.loc-text {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: #666;
+    margin: 0;
+}
+
+.copyright-sm {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #444;
+}
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+    .footer-street-mini {
+        padding: 30px 0;
+    }
+    .footer-logo-sm, .copyright-sm {
+        margin-bottom: 15px;
+    }
+}
+
+.footer-link-sm i {
+    margin-right: 5px;
+    font-size: 1.1rem;
+}
+
+.footer-link-sm:hover {
+    color: #fff;
+    text-shadow: 0 0 10px var(--blue-vibrant), 0 0 20px var(--blue-vibrant);
+    transition: 0.3s;
+}
